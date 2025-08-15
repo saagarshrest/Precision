@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRECISION - Design Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .grid-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .grid-bg-large {
+            background-image: linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="font-sans bg-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white backdrop-blur-sm z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <img src="/images/logo.svg" alt="Precision Logo" class="h-8 w-auto">
+            <div class="hidden md:flex space-x-12 text-sm font-medium text-gray-900">
+                <a href="#hero" class="hover:text-gray-600 transition-colors">HOME</a>
+                <a href="#about" class="hover:text-gray-600 transition-colors">ABOUT</a>
+                <a href="#services" class="hover:text-gray-600 transition-colors">SERVICES</a>
+                <a href="#work" class="hover:text-gray-600 transition-colors">WORK</a>
+                <a href="#team" class="hover:text-gray-600 transition-colors">TEAM</a>
+                <a href="#testimonials" class="hover:text-gray-600 transition-colors">CLIENTS</a>
+                <a href="#contact" class="hover:text-gray-600 transition-colors">CONTACT</a>
+            </div>
+            <button class="md:hidden" id="mobileMenuBtn">
+                <div class="w-6 h-0.5 bg-black mb-1"></div>
+                <div class="w-6 h-0.5 bg-black mb-1"></div>
+                <div class="w-6 h-0.5 bg-black"></div>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 right-0 h-full w-full bg-black shadow-xl md:hidden z-40" id="mobileMenu">
+            <div class="p-6">
+                <button class="absolute top-6 right-6" id="closeMobileMenu">
+                    <svg class="w-6 h-6" fill="none" stroke="white" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                <div class="flex flex-col items-center mt-60 justify-center space-y-8">
+                    <a href="#hero" class="block text-xl font-medium text-white hover:text-gray-600 transition-colors mobile-nav-link">HOME</a>
+                    <a href="#about" class="block text-xl font-medium text-white hover:text-gray-600 transition-colors mobile-nav-link">ABOUT</a>
+                    <a href="#services" class="block text-xl font-medium text-white hover:text-gray-600 transition-colors mobile-nav-link">SERVICES</a>
+                    <a href="#work" class="block text-xl font-medium text-white hover:text-gray-600 transition-colors mobile-nav-link">WORK</a>
+                    <a href="#team" class="block text-xl font-medium text-white hover:text-gray-600 transition-colors mobile-nav-link">TEAM</a>
+                    <a href="#testimonials" class="block text-xl font-medium text-white hover:text-gray-600 transition-colors mobile-nav-link">CLIENTS</a>
+                    <a href="#contact" class="block text-xl font-medium text-white hover:text-gray-600 transition-colors mobile-nav-link">CONTACT</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="fixed inset-0 bg-black z-30 md:hidden opacity-0 pointer-events-none transition-opacity" id="mobileOverlay"></div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="bg-gray-50 relative min-h-screen flex items-center">
+        <div class="absolute inset-0 opacity-30">
+            <div class="h-full w-full grid-bg"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+            <div class="mb-8 fade-in"> 
+            <img src="/images/logo.svg" 
+                 alt="Logo" 
+                 class="h-12 md:h-12 h-6 mx-auto mb-6">
+            </div>
+
+            <h1 class="text-6xl md:text-8xl font-light text-gray-900 mb-6 tracking-wide fade-in">PRECISION</h1>
+            <div class="w-24 h-1 bg-black mx-auto mb-8 fade-in"></div>
+            <p class="text-xl text-gray-600 mb-12 max-w-2xl mx-auto leading-relaxed fade-in">Where every pixel matters. Every line has purpose. Every element serves the greater whole.</p>
+            <button class="bg-black text-white px-12 py-6 font-semibold text-lg hover:bg-gray-800 transition-all fade-in">EXPLORE</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-white py-24 relative">
+        <div class="absolute inset-0 opacity-10">
+            <div class="h-full w-full grid-bg-large"></div>
+        </div>
+        <div class="relative z-10 max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="w-12 h-12 bg-black mb-8 fade-in"></div>
+                    <h2 class="text-5xl md:text-6xl font-light text-gray-900 mb-8 tracking-wide fade-in">ABOUT</h2>
+                    <div class="w-16 h-1 bg-black mb-8 fade-in"></div>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed fade-in">We are architects of visual experience. Masters of simplicity. Believers in the power of purposeful design.</p>
+                    <p class="text-lg text-gray-600 leading-relaxed fade-in">Founded on the principle that great design is not about adding more, but about distilling to the essential. Every project is a study in precision.</p>
+                </div>
+                <div class="fade-in">
+                    <div class="aspect-square relative overflow-hidden rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=600&fit=crop&crop=center" 
+                             alt="Modern office workspace" 
+                             class="w-full h-full object-cover"/>
+                        <div class="absolute inset-0 bg-black/10"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="bg-black py-24 relative">
+        <div class="absolute inset-0 opacity-20">
+            <div class="h-full w-full grid-bg"></div>
+        </div>
+        <div class="relative z-10 max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <div class="w-12 h-12 bg-white mx-auto mb-8 fade-in"></div>
+                <h2 class="text-5xl md:text-6xl font-light text-white mb-8 tracking-wide fade-in">SERVICES</h2>
+                <div class="w-16 h-1 bg-white mx-auto fade-in"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 mx-auto mb-8 flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-light text-white mb-4 tracking-wide">BRANDING</h3>
+                    <div class="w-8 h-0.5 bg-white mx-auto mb-6"></div>
+                    <p class="text-white leading-relaxed">Visual identity systems that speak volumes through silence. Logos that become symbols of trust.</p>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 mx-auto mb-8 flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-light text-white mb-4 tracking-wide">WEB DESIGN</h3>
+                    <div class="w-8 h-0.5 bg-white mx-auto mb-6"></div>
+                    <p class="text-white leading-relaxed">Digital experiences that prioritize function over flash. Clean interfaces that guide and inspire.</p>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 mx-auto mb-8 flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-light text-white mb-4 tracking-wide">PRINT DESIGN</h3>
+                    <div class="w-8 h-0.5 bg-white mx-auto mb-6"></div>
+                    <p class="text-white leading-relaxed">Tangible design that commands attention through restraint. Every element carefully considered.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work" class="bg-white py-24 relative">
+        <div class="absolute inset-0 opacity-10">
+            <div class="h-full w-full grid-bg-large"></div>
+        </div>
+        <div class="relative z-10 max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <div class="w-12 h-12 bg-black mx-auto mb-8 fade-in"></div>
+                <h2 class="text-5xl md:text-6xl font-light text-gray-900 mb-8 tracking-wide fade-in">WORK</h2>
+                <div class="w-16 h-1 bg-black mx-auto fade-in"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="fade-in">
+                    <div class="aspect-4/3 bg-gray-100 relative overflow-hidden mb-6 hover:bg-gray-200 transition-all cursor-pointer">
+                        <div class="absolute inset-0 grid-bg opacity-20"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-24 h-24 bg-black"></div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-light text-gray-900 mb-2 tracking-wide">MINIMAL CORP</h3>
+                    <p class="text-gray-600">Brand Identity, Web Design</p>
+                </div>
+                <div class="fade-in">
+                    <div class="aspect-4/3 bg-gray-100 relative overflow-hidden mb-6 hover:bg-gray-200 transition-all cursor-pointer">
+                        <div class="absolute inset-0 grid-bg opacity-20"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-24 h-24 bg-black"></div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-light text-gray-900 mb-2 tracking-wide">ESSENCE STUDIO</h3>
+                    <p class="text-gray-600">Visual Identity, Print Design</p>
+                </div>
+                <div class="fade-in">
+                    <div class="aspect-4/3 bg-gray-100 relative overflow-hidden mb-6 hover:bg-gray-200 transition-all cursor-pointer">
+                        <div class="absolute inset-0 grid-bg opacity-20"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-24 h-24 bg-black"></div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-light text-gray-900 mb-2 tracking-wide">PURE COLLECTIVE</h3>
+                    <p class="text-gray-600">Brand Strategy, Digital Experience</p>
+                </div>
+                <div class="fade-in">
+                    <div class="aspect-4/3 bg-gray-100 relative overflow-hidden mb-6 hover:bg-gray-200 transition-all cursor-pointer">
+                        <div class="absolute inset-0 grid-bg opacity-20"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-24 h-24 bg-black"></div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-light text-gray-900 mb-2 tracking-wide">VOID ARCHITECTS</h3>
+                    <p class="text-gray-600">Brand Identity, Environmental Design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="bg-gray-50 py-24 relative">
+        <div class="absolute inset-0 opacity-20">
+            <div class="h-full w-full grid-bg"></div>
+        </div>
+        <div class="relative z-10 max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <div class="w-12 h-12 bg-black mx-auto mb-8 fade-in"></div>
+                <h2 class="text-5xl md:text-6xl font-light text-gray-900 mb-8 tracking-wide fade-in">TEAM</h2>
+                <div class="w-16 h-1 bg-black mx-auto fade-in"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center fade-in">
+                    <div class="aspect-square mb-6 relative overflow-hidden rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1602738166677-1bd31e7bcd56?q=80&w=2128&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                             alt="Alex Chen - Creative Director" 
+                             class="w-full h-full object-cover"/>
+                    </div>
+                    <h3 class="text-xl font-light text-gray-900 mb-2 tracking-wide">ALEX CHEN</h3>
+                    <p class="text-gray-600 mb-4">Creative Director</p>
+                    <div class="w-8 h-0.5 bg-black mx-auto"></div>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="aspect-square mb-6 relative overflow-hidden rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1506863530036-1efeddceb993?q=80&w=1344&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                             alt="Sarah Miller - Brand Strategist" 
+                             class="w-full h-full object-cover"/>
+                    </div>
+                    <h3 class="text-xl font-light text-gray-900 mb-2 tracking-wide">SARAH MILLER</h3>
+                    <p class="text-gray-600 mb-4">Brand Strategist</p>
+                    <div class="w-8 h-0.5 bg-black mx-auto"></div>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="aspect-square mb-6 relative overflow-hidden rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1735754920741-5485a50faf01?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                             alt="David Jones - Design Lead" 
+                             class="w-full h-full object-cover"/>
+                    </div>
+                    <h3 class="text-xl font-light text-gray-900 mb-2 tracking-wide">DAVID JONES</h3>
+                    <p class="text-gray-600 mb-4">Design Lead</p>
+                    <div class="w-8 h-0.5 bg-black mx-auto"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="bg-white py-24 relative">
+        <div class="absolute inset-0 opacity-10">
+            <div class="h-full w-full grid-bg-large"></div>
+        </div>
+        <div class="relative z-10 max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <div class="w-12 h-12 bg-black mx-auto mb-8 fade-in"></div>
+                <h2 class="text-5xl md:text-6xl font-light text-gray-900 mb-8 tracking-wide fade-in">CLIENTS</h2>
+                <div class="w-16 h-1 bg-black mx-auto fade-in"></div>
+            </div>
+            
+            <!-- Testimonials Grid -->
+            <div class="grid md:grid-cols-3 gap-12 mb-16">
+                <!-- Testimonial 1 -->
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 mx-auto mb-8 rounded-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=face" 
+                             alt="Michael Torres - CEO" 
+                             class="w-full h-full object-cover"/>
+                    </div>
+                    <blockquote class="text-lg font-light text-gray-900 mb-6 leading-relaxed">
+                        "PRECISION transformed our brand from noise to signal. Their work doesn't just communicate—it elevates."
+                    </blockquote>
+                    <div class="w-8 h-0.5 bg-black mx-auto mb-4"></div>
+                    <p class="text-gray-600 font-medium">MICHAEL TORRES</p>
+                    <p class="text-gray-500 text-sm">CEO, Minimal Corp</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 mx-auto mb-8 rounded-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=face" 
+                             alt="Emma Chen - Founder" 
+                             class="w-full h-full object-cover"/>
+                    </div>
+                    <blockquote class="text-lg font-light text-gray-900 mb-6 leading-relaxed">
+                        "Every pixel, every line, every decision was purposeful. PRECISION doesn't just design—they distill essence."
+                    </blockquote>
+                    <div class="w-8 h-0.5 bg-black mx-auto mb-4"></div>
+                    <p class="text-gray-600 font-medium">EMMA CHEN</p>
+                    <p class="text-gray-500 text-sm">Founder, Essence Studio</p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 mx-auto mb-8 rounded-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face" 
+                             alt="James Rodriguez - Creative Director" 
+                             class="w-full h-full object-cover"/>
+                    </div>
+                    <blockquote class="text-lg font-light text-gray-900 mb-6 leading-relaxed">
+                        "Working with PRECISION was a masterclass in restraint. They showed us that less truly is more."
+                    </blockquote>
+                    <div class="w-8 h-0.5 bg-black mx-auto mb-4"></div>
+                    <p class="text-gray-600 font-medium">JAMES RODRIGUEZ</p>
+                    <p class="text-gray-500 text-sm">Creative Director, Pure Collective</p>
+                </div>
+            </div>
+
+    </section>
+
+    
+
+ <!-- Client Logos Section -->
+    <section id="clients" class="bg-gray-50 py-16 relative">
+        <div class="absolute inset-0 opacity-20">
+            <div class="h-full w-full grid-bg"></div>
+        </div>
+        <div class="relative z-10 max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <p class="text-sm text-gray-500 mb-8 fade-in">TRUSTED BY INDUSTRY LEADERS</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-16 items-center">
+                <!-- Google Logo -->
+                <div class="flex justify-center fade-in opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" 
+                         alt="Google" 
+                         class="h-8 w-auto filter grayscale brightness-0"/>
+                </div>
+                
+                <!-- Adobe Logo -->
+                <div class="flex justify-center fade-in opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.adobe.com/federal/assets/svgs/adobe-logo.svg" 
+                         alt="Adobe" 
+                         class="h-8 w-auto filter grayscale brightness-0"/>
+                </div>
+
+               
+                    <!-- facebook Logo -->
+                <div class="flex justify-center fade-in opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://cdn.worldvectorlogo.com/logos/facebook-app-logo.svg" 
+                         alt="facebook" 
+                         class="h-8 w-auto filter grayscale brightness-0"/>
+                </div>
+                
+                
+                <!-- Tesla Logo -->
+                <div class="flex justify-center fade-in opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://cdn.worldvectorlogo.com/logos/tesla-9.svg" 
+                         alt="Tesla" 
+                         class="h-8 w-auto filter grayscale brightness-0"/>
+                </div>
+                
+                <!-- Amazon Logo -->
+                <div class="flex justify-center fade-in opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" 
+                         alt="Amazon" 
+                         class="h-8 w-auto filter grayscale brightness-0"/>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-gray-50 py-24 relative">
+        <div class="absolute inset-0 opacity-20">
+            <div class="h-full w-full grid-bg"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="w-12 h-12 bg-black mx-auto mb-8 fade-in"></div>
+                <h2 class="text-5xl md:text-6xl font-light text-gray-900 mb-8 tracking-wide fade-in">CONTACT</h2>
+                <div class="w-16 h-1 bg-black mx-auto fade-in"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="fade-in">
+                    <h3 class="text-2xl font-light text-gray-900 mb-6 tracking-wide">LET'S TALK</h3>
+                    <div class="w-12 h-0.5 bg-black mb-8"></div>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">Ready to distill your vision to its essence? Let's create something precise, purposeful, and powerful.</p>
+                    <div class="space-y-4">
+                        <p class="text-gray-900">hello@precision.studio</p>
+                        <p class="text-gray-900">+1 (555) 123-4567</p>
+                        <p class="text-gray-600">New York, NY</p>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <form class="space-y-6">
+                        <input type="text" placeholder="Name" class="w-full py-4 px-0 text-gray-900 placeholder-gray-500 border-0 border-b border-gray-300 bg-transparent focus:border-black focus:outline-none transition-colors">
+                        <input type="email" placeholder="Email" class="w-full py-4 px-0 text-gray-900 placeholder-gray-500 border-0 border-b border-gray-300 bg-transparent focus:border-black focus:outline-none transition-colors">
+                        <textarea rows="4" placeholder="Message" class="w-full py-4 px-0 text-gray-900 placeholder-gray-500 border-0 border-b border-gray-300 bg-transparent focus:border-black focus:outline-none transition-colors resize-none"></textarea>
+                        <button type="submit" class="bg-black text-white px-12 py-4 font-semibold hover:bg-gray-800 transition-all">SEND</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-12 border-t border-gray-100">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <img src="/images/logo.svg" alt="Precision Logo" class="h-8 w-auto mb-4 md:mb-0">
+                <div class="text-sm text-gray-500">
+                    © 2025 PRECISION. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.add('opacity-100', 'pointer-events-auto');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenuHandler() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMobileMenu.addEventListener('click', closeMobileMenuHandler);
+        mobileOverlay.addEventListener('click', closeMobileMenuHandler);
+
+        // Close mobile menu when nav link is clicked
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenuHandler);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -30px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add staggered animation delays (reduced from 0.1s to 0.05s)
+        document.querySelectorAll('.fade-in').forEach((el, index) => {
+            el.style.transitionDelay = `${index * 0.05}s`;
+        });
+
+
+        // tailwind.config.js
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        customBlue: '#005CFF',
+      },
+    },
+  },
+};
+
+    </script>
+
+
+</body>
+</html>
